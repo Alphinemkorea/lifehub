@@ -1,0 +1,23 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #0B1120;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding-top: 60px;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    color: #38BDF8;
+}
+
+p {
+    color: #CBD5E1;
+}
