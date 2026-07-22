@@ -1,0 +1,103 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Edit Study Session | LifeHub{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="study-session-card">
+
+        <div class="study-session-header">
+
+            <div>
+
+                <h2>
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Edit Study Session
+
+                </h2>
+
+                <p>
+                    Update your study record.
+                </p>
+
+            </div>
+
+            <div class="study-icon">
+
+                <i class="bi bi-book-half"></i>
+
+            </div>
+
+        </div>
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="study-grid">
+
+                <div class="study-input">
+
+                    {{ form.subject.label }}
+
+                    {{ form.subject(class="form-select") }}
+
+                </div>
+
+                <div class="study-input">
+
+                    {{ form.topic.label }}
+
+                    {{ form.topic(class="form-control") }}
+
+                </div>
+
+                <div class="study-input">
+
+                    {{ form.duration.label }}
+
+                    {{ form.duration(class="form-control") }}
+
+                </div>
+
+                <div class="study-input full-width">
+
+                    {{ form.notes.label }}
+
+                    {{ form.notes(class="form-control", rows="5") }}
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+
+                <a href="{{ url_for('education.index') }}" class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back
+
+                </a>
+
+                <button class="study-btn">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Update Session
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

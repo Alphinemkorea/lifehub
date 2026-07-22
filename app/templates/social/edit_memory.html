@@ -1,0 +1,52 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Edit Memory{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3>Edit Memory</h3>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.title.label(class="form-label") }}
+                    {{ form.title(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.location.label(class="form-label") }}
+                    {{ form.location(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.memory_date.label(class="form-label") }}
+                    {{ form.memory_date(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.description.label(class="form-label") }}
+                    {{ form.description(class="form-control", rows="5") }}
+                </div>
+
+                {{ form.submit(class="btn btn-primary") }}
+
+                <a href="{{ url_for('social.index') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

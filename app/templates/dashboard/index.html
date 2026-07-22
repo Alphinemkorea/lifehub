@@ -6,11 +6,244 @@ LifeHub | Dashboard
 
 {% block content %}
 
+<!-- Link stylesheets in proper override order: main.css first, then dashboard.css -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
 <div class="container">
 
-    <h1>Welcome to LifeHub 🚀</h1>
+    <header class="dashboard-header">
 
-    <p>Your journey starts here.</p>
+        {% include "layouts/logo.html" %}
+
+        <div class="header-right">
+            <span class="user-greeting-pill" style="font-weight: 500; font-size: 0.9rem; color: var(--text-color, #1e293b);">
+                👤 {{ user.full_name }} <span style="color: var(--primary-color, #2563EB); margin-left: 5px;">Health Score: {{ life_score }}%</span>
+            </span>
+
+            <a href="{{ url_for('profile.notifications') }}" class="icon-button" title="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </a>
+
+            <a href="{{ url_for('profile.index') }}" class="profile-button" title="Profile">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+
+    </header>
+
+    <section class="welcome-section">
+        <h1>Welcome back, {{ user.full_name }} 👋</h1>
+        <p>{{ today }}</p>
+    </section>
+
+    <section class="dashboard-main">
+
+        <!-- Top Grid: Circular Life Score Card & Today's Goals -->
+        <div class="top-grid">
+
+            <div class="life-score-card">
+                <h2>Life Score</h2>
+
+                <div class="score-circle" style="background: conic-gradient(var(--primary-color, #2563EB) {{ life_score }}%, #e2e8f0 0%);">
+                    <div class="score-inner">
+                        <h1>{{ life_score }}%</h1>
+                        <p>
+                            {% if life_score >= 80 %}
+                                Excellent
+                            {% elif life_score >= 60 %}
+                                Doing Great
+                            {% else %}
+                                Keep Going
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="score-breakdown" style="margin-top: 15px; font-size: 0.85rem; text-align: left; padding: 8px 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                        <span>💧 Water</span>
+                        <span><b>{{ water_score }}</b> / 20</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                        <span>⚖ Weight</span>
+                        <span><b>{{ weight_score }}</b> / 20</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                        <span>🏃 Fitness</span>
+                        <span><b>{{ workout_score }}</b> / 20</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                        <span>📚 Learning</span>
+                        <span><b>{{ study_score }}</b> / 15</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                        <span>💰 Savings</span>
+                        <span><b>{{ savings_score }}</b> / 15</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>❤️ Journal</span>
+                        <span><b>{{ journal_score }}</b> / 10</span>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('profile.index') }}" class="primary-btn" style="margin-top: 15px;">
+                    View Details
+                </a>
+            </div>
+
+            <div class="goals-card">
+                <h2>Today's Goals</h2>
+                <ul>
+                    <li>
+                        {% if daily_tasks.water %}
+                            ✅ Water Intake: {{ water_today }}/{{ water_goal }} ml
+                        {% else %}
+                            ⬜ Water Intake: {{ water_today }}/{{ water_goal }} ml
+                        {% endif %}
+                    </li>
+                    <li>
+                        {% if daily_tasks.study %}
+                            ✅ Study Session Completed
+                        {% else %}
+                            ⬜ Complete Study Session
+                        {% endif %}
+                    </li>
+                    <li>
+                        {% if daily_tasks.journal %}
+                            ✅ Journal Written
+                        {% else %}
+                            ⬜ Write Today's Journal
+                        {% endif %}
+                    </li>
+                    <li>
+                        {% if daily_tasks.weight %}
+                            ✅ Weight Recorded
+                        {% else %}
+                            ⬜ Record Today's Weight
+                        {% endif %}
+                    </li>
+                    <li>
+                        {% if daily_tasks.gratitude %}
+                            ✅ Gratitude Logged
+                        {% else %}
+                            ⬜ Log Daily Gratitude
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Four Colorful Summary Cards Underneath -->
+        <div class="summary-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+
+            <!-- 1. Water Today Card -->
+            <div class="summary-card" style="border-left: 4px solid #06b6d4;">
+                <h3>💧 Water Today</h3>
+                <h2>{{ water_today }} ml</h2>
+                <p>Goal: {{ water_goal }} ml</p>
+                <div class="progress-bar-container" style="background: #e2e8f0; border-radius: 4px; overflow: hidden; height: 8px; margin-top: 10px;">
+                    <div style="background: #06b6d4; width: {{ water_percentage }}%; height: 100%;"></div>
+                </div>
+                <small style="display: block; margin-top: 4px; color: var(--text-muted, #64748b);">{{ water_percentage }}% completed</small>
+                <a href="{{ url_for('health.water') }}">Manage Water →</a>
+            </div>
+
+            <!-- 2. Current Weight Card -->
+            <div class="summary-card" style="border-left: 4px solid #10b981;">
+                <h3>⚖ Current Weight</h3>
+                {% if current_weight %}
+                    <h2>{{ current_weight }} kg</h2>
+                    <p>Goal: {{ goal_weight }} kg (Rem: {{ remaining }} kg)</p>
+                    <div class="progress-bar-container" style="background: #e2e8f0; border-radius: 4px; overflow: hidden; height: 8px; margin-top: 10px;">
+                        <div style="background: #10b981; width: {{ weight_percentage }}%; height: 100%;"></div>
+                    </div>
+                    <small style="display: block; margin-top: 4px; color: var(--text-muted, #64748b);">Goal Progress: {{ weight_percentage }}%</small>
+                {% else %}
+                    <h2>-- kg</h2>
+                    <p>No weight recorded yet.</p>
+                {% endif %}
+                <a href="{{ url_for('health.health_home') }}">Health Track →</a>
+            </div>
+
+            <!-- 3. Study Today Card -->
+            <div class="summary-card" style="border-left: 4px solid #8b5cf6;">
+                <h3>📚 Study Today</h3>
+                <h2>{{ study_today }} Sessions</h2>
+                <p>Total recorded: {{ study_sessions }}</p>
+                <div class="progress-bar-container" style="background: #e2e8f0; border-radius: 4px; overflow: hidden; height: 8px; margin-top: 10px;">
+                    <div style="background: #8b5cf6; width: {{ study_percentage }}%; height: 100%;"></div>
+                </div>
+                <small style="display: block; margin-top: 4px; color: var(--text-muted, #64748b);">Daily target progress: {{ study_percentage }}%</small>
+                <a href="{{ url_for('education.index') }}">Study Hub →</a>
+            </div>
+
+            <!-- 4. Savings Balance Card -->
+            <div class="summary-card" style="border-left: 4px solid var(--primary-color, #2563EB);">
+                <h3>💰 Savings Balance</h3>
+                <h2>KSh {{ "{:,.0f}".format(savings_balance) }}</h2>
+                <p>Active Goals: {{ savings_goals }}</p>
+                <div class="progress-bar-container" style="background: #e2e8f0; border-radius: 4px; overflow: hidden; height: 8px; margin-top: 10px;">
+                    <div style="background: var(--primary-color, #2563EB); width: {{ savings_percentage }}%; height: 100%;"></div>
+                </div>
+                <small style="display: block; margin-top: 4px; color: var(--text-muted, #64748b);">Overall progress: {{ savings_percentage }}%</small>
+                <a href="{{ url_for('finance.finance_home') }}">Finance Hub →</a>
+            </div>
+
+        </div>
+
+        <!-- Recent Activity Timeline -->
+        <div class="tasks-card" style="margin-top: 10px;">
+            <h2>Recent Activity</h2>
+            {% if recent_activity %}
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                    {% for activity in recent_activity %}
+                        <div class="task" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; background: var(--bg-subtle, #f8fafc); border-radius: 8px;">
+                            <span>{{ activity.icon }} {{ activity.title }}</span>
+                            <span style="color: var(--text-muted, #64748b); font-size: 0.85rem;">{{ activity.time }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="color: var(--text-muted, #64748b); margin-top: 10px;">No recent activities logged yet. Start tracking your habits today!</p>
+            {% endif %}
+        </div>
+
+        <!-- Motivational Quote Section -->
+    <div class="tasks-card" style="margin-top: 10px; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px dashed #3b82f6;">
+        <p style="font-style: italic; color: #f8fafc; font-weight: 500;">"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</p>
+        <small style="display: block; margin-top: 5px; color: #94a3b8;">— Aristotle</small>
+    </div>
+
+    </section>
+
+    <!-- Main Navigation Module Cards -->
+    <section class="dashboard-grid" style="margin-top: 30px;">
+        <a href="{{ url_for('health.health_home') }}" class="card">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>Health</h3>
+            <p>Track workouts, water, and weight.</p>
+        </a>
+
+        <a href="{{ url_for('finance.finance_home') }}" class="card">
+            <i class="fa-solid fa-wallet"></i>
+            <h3>Finance</h3>
+            <p>Manage your budget and savings.</p>
+        </a>
+
+        <a href="{{ url_for('education.index') }}" class="card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>Education</h3>
+            <p>Study smarter every day.</p>
+        </a>
+
+        <a href="{{ url_for('social.index') }}" class="card">
+            <i class="fa-solid fa-book"></i>
+            <h3>Journal</h3>
+            <p>Capture your thoughts and gratitude.</p>
+        </a>
+    </section>
 
 </div>
 

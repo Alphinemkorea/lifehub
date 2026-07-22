@@ -1,0 +1,323 @@
+/* =========================================================
+   LIFEHUB HEALTH MODULE
+========================================================= */
+
+.health-page{
+    width:100%;
+    padding:30px;
+}
+
+.health-section{
+    margin-bottom:35px;
+}
+
+/* =========================================================
+   HEALTH CARDS
+========================================================= */
+
+.health-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    color:var(--text);
+    transition:.3s;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.health-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(0,0,0,.15);
+}
+
+.health-card h2,
+.health-card h3,
+.health-card h4{
+    color:var(--text);
+}
+
+.health-card p{
+    color:var(--text-muted);
+}
+
+/* =========================================================
+   HEALTH GRID
+========================================================= */
+
+.health-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.health-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.health-btn:hover{
+
+    transform:translateY(-3px);
+
+    opacity:.95;
+
+    color:#fff;
+
+}
+
+/* =========================================================
+   TOOL CARDS
+========================================================= */
+
+.tools-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:22px;
+
+}
+
+.tool-card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-decoration:none;
+
+    color:var(--text);
+
+    transition:.3s;
+
+}
+
+.tool-card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:var(--primary);
+
+}
+
+.tool-card i{
+
+    font-size:34px;
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+}
+
+.tool-card h3{
+
+    color:var(--text);
+
+    margin-bottom:8px;
+
+}
+
+.tool-card p{
+
+    color:var(--text-muted);
+
+}
+
+/* =========================================================
+   WEIGHT TABLE
+========================================================= */
+
+.weight-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.weight-table th{
+
+    background:var(--surface-light);
+
+    color:var(--text);
+
+    padding:15px;
+
+}
+
+.weight-table td{
+
+    padding:15px;
+
+    color:var(--text);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.weight-table tr:hover{
+
+    background:var(--surface-light);
+
+}
+
+/* =========================================================
+   CHART CARD
+========================================================= */
+
+.chart-card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:25px;
+
+}
+
+#weightChart{
+
+    width:100%;
+
+    height:350px;
+
+}
+
+/* =========================================================
+   HEALTH TIP
+========================================================= */
+
+.health-tip{
+
+    padding:20px;
+
+    border-radius:16px;
+
+    background:linear-gradient(135deg,var(--primary),#6aa2ff);
+
+    color:white;
+
+}
+
+.health-tip p{
+
+    color:white;
+
+}
+
+.health-tip strong{
+
+    color:#ffe066;
+
+}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:var(--surface-light);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    height:100%;
+
+    background:linear-gradient(90deg,var(--primary),#7db4ff);
+
+    border-radius:30px;
+
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.health-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.health-form input,
+.health-form select,
+.health-form textarea{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
+
+.health-form input:focus,
+.health-form textarea:focus,
+.health-form select:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:768px){
+
+    .health-page{
+
+        padding:18px;
+
+    }
+
+}

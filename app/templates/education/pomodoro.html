@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Pomodoro Timer | LifeHub{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="education-stat-card text-center">
+
+        <h2>
+            🍅 Pomodoro Timer
+        </h2>
+
+        <h1 id="timer"
+            style="font-size:70px;margin-top:30px;">
+            25:00
+        </h1>
+
+        <div class="mt-4">
+
+            <button
+                class="btn btn-success"
+                onclick="startTimer()">
+
+                Start
+
+            </button>
+
+            <button
+                class="btn btn-warning"
+                onclick="pauseTimer()">
+
+                Pause
+
+            </button>
+
+            <button
+                class="btn btn-danger"
+                onclick="resetTimer()">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <p class="mt-4">
+            Finish one Pomodoro session to earn XP.
+        </p>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/pomodoro.js') }}"></script>
+
+{% endblock %}

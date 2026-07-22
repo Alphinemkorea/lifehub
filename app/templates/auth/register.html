@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | LifeHub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <img src="{{ url_for('static', filename='images/lifehub-logo.png') }}" class="auth-logo">
+
+            <h1>Create your account</h1>
+
+            <p>Your journey starts here.</p>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                {{ form.full_name(class="form-input", placeholder="Full Name") }}
+
+                {{ form.username(class="form-input", placeholder="Username") }}
+
+                {{ form.email(class="form-input", placeholder="Email Address") }}
+
+                {{ form.password(class="form-input", placeholder="Password") }}
+
+                {{ form.confirm_password(class="form-input", placeholder="Confirm Password") }}
+
+                {{ form.submit(class="primary-btn") }}
+
+            </form>
+
+            <p class="switch-link">
+
+                Already have an account?
+
+                <a href="{{ url_for('auth.login') }}">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

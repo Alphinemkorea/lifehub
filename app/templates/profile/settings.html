@@ -1,0 +1,284 @@
+{% extends "layouts/base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="settings-sidebar">
+
+        <h3>Settings</h3>
+
+        <a href="#account-section" class="settings-link active" data-section="account-section">
+            Account
+        </a>
+
+        <a href="#appearance-section" class="settings-link" data-section="appearance-section">
+            Appearance
+        </a>
+
+        <a href="#notifications-section" class="settings-link" data-section="notifications-section">
+            Notifications
+        </a>
+
+        <a href="#security-section" class="settings-link" data-section="security-section">
+            Security
+        </a>
+
+        <a href="#backup-section" class="settings-link" data-section="backup-section">
+            Data & Backup
+        </a>
+
+        <a href="#about-section" class="settings-link" data-section="about-section">
+            About
+        </a>
+
+        <a href="#privacy-section" class="settings-link" data-section="privacy-section">
+            Danger Zone
+        </a>
+
+    </div>
+
+    <div class="settings-content">
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="settings-card" id="account-section">
+
+                <h2>Account</h2>
+
+                <div class="setting-row">
+                    <span class="setting-label">Full Name</span>
+                    <span class="setting-value">{{ current_user.full_name }}</span>
+                </div>
+
+                <div class="setting-row">
+                    <span class="setting-label">Email</span>
+                    <span class="setting-value">{{ current_user.email }}</span>
+                </div>
+
+                <div class="setting-row">
+                    <span class="setting-label">Phone</span>
+                    <span class="setting-value">
+                        {{ current_user.phone or "Not Set" }}
+                    </span>
+                </div>
+
+                <div class="setting-row">
+                    <span class="setting-label">Location</span>
+                    <span class="setting-value">
+                        {{ current_user.location or "Not Set" }}
+                    </span>
+                </div>
+
+                <a href="{{ url_for('profile.edit_profile') }}" class="btn-lifehub">
+                    Edit Profile
+                </a>
+
+            </div>
+
+            <div class="settings-card" id="appearance-section">
+
+                <h2>Appearance</h2>
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+                        <h4>Theme</h4>
+                        <p>Select how LifeHub should look.</p>
+                    </div>
+
+                    <div class="setting-control">
+                        {{ form.theme(class="form-select") }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="settings-card" id="notifications-section">
+
+                <h2>Notifications</h2>
+
+                <div class="notification-option">
+                    <label>
+                        {{ form.daily_reminder }}
+                        <span>Daily Reminder</span>
+                    </label>
+                </div>
+
+                <div class="notification-option">
+                    <label>
+                        {{ form.journal_reminder }}
+                        <span>Journal Reminder</span>
+                    </label>
+                </div>
+
+                <div class="notification-option">
+                    <label>
+                        {{ form.study_reminder }}
+                        <span>Study Reminder</span>
+                    </label>
+                </div>
+
+                <div class="notification-option">
+                    <label>
+                        {{ form.savings_reminder }}
+                        <span>Savings Reminder</span>
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="settings-card">
+                {{ form.submit(class="btn-lifehub") }}
+            </div>
+
+        </form>
+
+        <div class="settings-card" id="security-section">
+
+            <h2>Security</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h4>Password</h4>
+                    <p>
+                        Keep your account secure by updating your password regularly.
+                    </p>
+                </div>
+
+                <div class="setting-control">
+
+                    <a href="{{ url_for('profile.change_password') }}" class="btn-lifehub">
+
+                        Change Password
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="settings-card" id="backup-section">
+
+            <h2>Data & Backup</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h4>Export Your Data</h4>
+                    <p>Download a copy of your LifeHub data.</p>
+                </div>
+
+                <div class="setting-control">
+                    <button type="button" class="btn-lifehub">
+                        Export
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h4>Cloud Backup</h4>
+                    <p>Back up your information securely.</p>
+                </div>
+
+                <div class="setting-control">
+                    <button type="button" class="btn-lifehub">
+                        Backup Now
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="settings-card" id="about-section">
+
+            <h2>About LifeHub</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h4>Application</h4>
+                    <p>LifeHub Personal Growth Platform</p>
+                </div>
+
+                <div class="setting-control">
+                    <strong>Version 1.0.0</strong>
+                </div>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h4>Developer</h4>
+                    <p>Alphine</p>
+                </div>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h4>Mission</h4>
+                    <p>
+                        Helping people improve their health, education,
+                        finances and daily habits from one place.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="settings-card danger-zone" id="privacy-section">
+
+            <h2>Danger Zone</h2>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+
+                    <h4>Logout</h4>
+
+                    <p>
+                        End your current session safely.
+                    </p>
+
+                </div>
+
+                <div class="setting-control">
+
+                    <a href="{{ url_for('auth.logout') }}" class="logout-btn">
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Workout Tracker | LifeHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🏋️ Workout Tracker</h1>
+
+    <p>Track your workouts and monitor your progress.</p>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Total Workouts</h3>
+            <h2>{{ workouts|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Minutes</h3>
+            <h2>{{ total_minutes }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Calories Burned</h3>
+            <h2>{{ total_calories }}</h2>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Add Workout</h2>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.workout_type.label }}<br>
+            {{ form.workout_type(class="form-input", placeholder="e.g. Running") }}
+        </p>
+
+        <p>
+            {{ form.duration.label }}<br>
+            {{ form.duration(class="form-input", placeholder="Minutes") }}
+        </p>
+
+        <p>
+            {{ form.calories.label }}<br>
+            {{ form.calories(class="form-input", placeholder="Calories Burned") }}
+        </p>
+
+        <p>
+            {{ form.submit(class="primary-btn") }}
+        </p>
+
+    </form>
+
+    <hr>
+
+    <h2>Workout History</h2>
+
+    {% if workouts %}
+
+    <table class="weight-table">
+
+        <thead>
+
+            <tr>
+                <th>Date</th>
+                <th>Workout</th>
+                <th>Duration</th>
+                <th>Calories</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for workout in workouts %}
+
+            <tr>
+
+                <td>{{ workout.recorded_at.strftime("%d %b %Y") }}</td>
+
+                <td>{{ workout.workout_type }}</td>
+
+                <td>{{ workout.duration }} min</td>
+
+                <td>{{ workout.calories }} kcal</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No workouts recorded yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

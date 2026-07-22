@@ -1,0 +1,25 @@
+<nav class="bottom-nav">
+    <a href="{{ url_for('dashboard.home') }}" class="{% if request.endpoint == 'dashboard.home' %}active{% endif %}">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+    <a href="{{ url_for('health.health_home') }}"
+        class="{% if request.endpoint.startswith('health.') %}active{% endif %}">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <span>Health</span>
+    </a>
+    <a href="{{ url_for('finance.finance_home') }}"
+        class="{% if request.endpoint.startswith('finance.') %}active{% endif %}">
+        <i class="fa-solid fa-wallet"></i>
+        <span>Finance</span>
+    </a>
+    <a href="{{ url_for('education.index') }}"
+        class="{% if request.endpoint.startswith('education.') %}active{% endif %}">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Education</span>
+    </a>
+    <a href="{{ url_for('social.index') }}" class="{% if request.endpoint.startswith('social.') %}active{% endif %}">
+        <i class="fa-solid fa-users"></i>
+        <span>Social</span>
+    </a>
+</nav>

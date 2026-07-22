@@ -1,0 +1,136 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Nutrition Tracker | LifeHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>🍽 Nutrition Tracker</h1>
+
+    <p>Track your daily meals and nutrition.</p>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Total Meals</h3>
+            <h2>{{ meals|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Calories</h3>
+            <h2>{{ total_calories }} kcal</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Protein</h3>
+            <h2>{{ total_protein }} g</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Carbs</h3>
+            <h2>{{ total_carbs }} g</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Fat</h3>
+            <h2>{{ total_fat }} g</h2>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Add Meal</h2>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.meal.label }}<br>
+            {{ form.meal(class="form-input") }}
+        </p>
+
+        <p>
+            {{ form.calories.label }}<br>
+            {{ form.calories(class="form-input") }}
+        </p>
+
+        <p>
+            {{ form.protein.label }}<br>
+            {{ form.protein(class="form-input") }}
+        </p>
+
+        <p>
+            {{ form.carbs.label }}<br>
+            {{ form.carbs(class="form-input") }}
+        </p>
+
+        <p>
+            {{ form.fat.label }}<br>
+            {{ form.fat(class="form-input") }}
+        </p>
+
+        <p>
+            {{ form.submit(class="primary-btn") }}
+        </p>
+
+    </form>
+
+    <hr>
+
+    <h2>Meal History</h2>
+
+    {% if meals %}
+
+    <table class="weight-table">
+
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Meal</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+                <th>Fat</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for meal in meals %}
+
+            <tr>
+
+                <td>{{ meal.recorded_at.strftime("%d %b %Y") }}</td>
+
+                <td>{{ meal.meal }}</td>
+
+                <td>{{ meal.calories }}</td>
+
+                <td>{{ meal.protein }} g</td>
+
+                <td>{{ meal.carbs }} g</td>
+
+                <td>{{ meal.fat }} g</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No meals logged yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

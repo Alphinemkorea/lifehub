@@ -1,0 +1,328 @@
+{% extends "layouts/base.html" %}
+
+{% block styles %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <!-- Hero -->
+    <section class="profile-hero">
+
+        <div class="profile-cover"></div>
+
+        <div class="profile-header">
+
+            <div class="profile-avatar">
+                {% if current_user.profile_picture %}
+                <img
+                src="{{ url_for(
+                'static',
+                filename='uploads/profile/' + current_user.profile_picture
+                ) }}">
+                {% else %}
+                <img
+                src="{{ url_for(
+                'static',
+                filename='uploads/profile/default-avatar.png'
+                ) }}">
+                {% endif %}
+            </div>
+
+            <div class="profile-info">
+
+                <h1>{{ current_user.full_name }}</h1>
+
+                <p class="occupation">
+                    {{ current_user.occupation or "LifeHub Member" }}
+                </p>
+
+                <div class="profile-meta">
+
+                    {% if current_user.location %}
+                        <span>📍 {{ current_user.location }}</span>
+                    {% endif %}
+
+                    <span>
+                        Joined
+                        {{ current_user.created_at.strftime("%B %Y") }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="profile-buttons">
+
+                <a
+                    href="{{ url_for('profile.edit_profile') }}"
+                    class="btn btn-primary">
+
+                    Edit Profile
+
+                </a>
+
+                <a
+                    href="{{ url_for('profile.settings') }}"
+                    class="btn btn-outline-light">
+
+                    Settings
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics Cards -->
+    <div class="profile-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📖</div>
+            <h2>{{ journals|length }}</h2>
+            <p>Journal Entries</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <h2>{{ gratitude_entries|length }}</h2>
+            <p>Gratitude Notes</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🖼️</div>
+            <h2>{{ memories|length }}</h2>
+            <p>Memories</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <h2>7</h2>
+            <p>Day Streak</p>
+        </div>
+
+    </div>
+
+    <!-- Profile Grid Sections -->
+    <div class="profile-grid">
+
+        <div class="profile-card">
+
+            <h2>👤 About Me</h2>
+
+            <p class="bio">
+
+                {% if current_user.bio %}
+                    {{ current_user.bio }}
+                {% else %}
+                    Welcome to LifeHub! Edit your profile to tell everyone a little about yourself.
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <div class="profile-card">
+
+            <h2>📋 Personal Information</h2>
+
+            <div class="info-row">
+                <span>Email</span>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Phone</span>
+                <strong>{{ current_user.phone or "Not set" }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Website</span>
+                <strong>{{ current_user.website or "Not set" }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Location</span>
+                <strong>{{ current_user.location or "Unknown" }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Birthday</span>
+
+                <strong>
+
+                {% if current_user.birthday %}
+                    {{ current_user.birthday.strftime("%d %B %Y") }}
+                {% else %}
+                    Not set
+                {% endif %}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Section: Recent Activity & Achievements -->
+    <div class="profile-sections">
+
+        <div class="recent-activity">
+
+            <h2>Recent Activity</h2>
+
+            {% if journals %}
+
+                {% for journal in journals[:5] %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        📖
+                    </div>
+
+                    <div>
+
+                        <strong>{{ journal.title }}</strong>
+
+                        <p>{{ journal.created_at.strftime("%d %b %Y") }}</p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            {% if gratitude_entries %}
+
+                {% for gratitude in gratitude_entries[:3] %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        ❤️
+                    </div>
+
+                    <div>
+
+                        <strong>Gratitude Added</strong>
+
+                        <p>{{ gratitude.created_at.strftime("%d %b %Y") }}</p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            {% if memories %}
+
+                {% for memory in memories[:3] %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        🖼️
+                    </div>
+
+                    <div>
+
+                        <strong>{{ memory.title }}</strong>
+
+                        <p>{{ memory.memory_date.strftime("%d %b %Y") }}</p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        </div>
+
+        <div class="achievement-card">
+
+            <h2>🏆 Achievements</h2>
+
+            <div class="achievement-grid">
+
+                <div class="achievement unlocked">
+
+                    <div class="badge">📖</div>
+
+                    <h4>First Journal</h4>
+
+                    <small>Completed</small>
+
+                </div>
+
+                <div class="achievement unlocked">
+
+                    <div class="badge">❤️</div>
+
+                    <h4>Grateful Heart</h4>
+
+                    <small>Completed</small>
+
+                </div>
+
+                <div class="achievement locked">
+
+                    <div class="badge">🔥</div>
+
+                    <h4>30 Day Streak</h4>
+
+                    <small>Locked</small>
+
+                </div>
+
+                <div class="achievement locked">
+
+                    <div class="badge">🏋️</div>
+
+                    <h4>Fitness Hero</h4>
+
+                    <small>Locked</small>
+
+                </div>
+
+                <div class="achievement locked">
+
+                    <div class="badge">🎓</div>
+
+                    <h4>Study Master</h4>
+
+                    <small>Locked</small>
+
+                </div>
+
+                <div class="achievement locked">
+
+                    <div class="badge">💰</div>
+
+                    <h4>Savings Expert</h4>
+
+                    <small>Locked</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

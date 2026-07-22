@@ -1,0 +1,46 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Water Tracker | LifeHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>💧 Water Tracker</h1>
+
+    <p>Track your daily water intake.</p>
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Today's Total</h3>
+            <h2>{{ total }} ml</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Daily Goal</h3>
+            <h2>3000 ml</h2>
+        </div>
+
+    </div>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.amount.label }}<br>
+            {{ form.amount(class="form-input", placeholder="Enter amount in ml") }}
+        </p>
+
+        <p>
+            {{ form.submit(class="primary-btn") }}
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

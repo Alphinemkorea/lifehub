@@ -1,0 +1,214 @@
+/* =========================================
+   Finance Dashboard Stylesheet
+   ========================================= */
+
+/* Main Container Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    color: #f8fafc;
+}
+
+/* Dashboard Title Header */
+.container > h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #ffffff;
+}
+
+.container > h1 i {
+    color: #3b82f6;
+}
+
+/* Sections & Cards Base Styling */
+.health-section {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.health-section h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #f1f5f9;
+}
+
+/* Summary Grid (Balances & Monthly Analytics) */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.summary-card {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.summary-card:hover {
+    border-color: #475569;
+    transform: translateY(-2px);
+}
+
+.summary-card h3 {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.summary-card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 0;
+}
+
+.summary-card p {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+}
+
+/* Financial Health Score Specific Styling */
+.life-score {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-radius: 10px;
+    padding: 1.5rem;
+    color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+.life-score h2 {
+    color: #ffffff;
+    font-size: 1.25rem;
+}
+
+.life-score .progress-bar {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.life-score h3 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0 0;
+    color: #ffffff;
+}
+
+.life-score p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Dashboard Main Layout Columns */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 968px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Forms Styling */
+.form-input {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.form-input::placeholder {
+    color: #64748b;
+}
+
+/* Primary Button Design */
+.primary-btn {
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.primary-btn:hover {
+    background-color: #2563eb;
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+}
+
+/* Recent Transactions Custom Borders */
+.records-column .summary-card {
+    position: relative;
+    padding-left: 1.25rem;
+}
+
+/* Chart Container Wrapper */
+.chart-card {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Tools / Achievements Grid */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.tool-card {
+    background-color: #0f172a;
+    border: 1px solid #334155 !important;
+    border-radius: 8px;
+    text-align: center;
+    transition: border-color 0.2s ease;
+}
+
+.tool-card:hover {
+    border-color: #3b82f6 !important;
+}
+
+.tool-card h3 {
+    color: #f8fafc !important;
+}

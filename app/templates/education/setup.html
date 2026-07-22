@@ -1,0 +1,108 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Education Setup | LifeHub{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="dashboard-header mb-4">
+        <h1>
+            <i class="bi bi-mortarboard-fill text-primary me-2"></i>
+            Education Setup
+        </h1>
+
+        <p>
+            Tell LifeHub about your education so we can personalize your learning dashboard.
+        </p>
+    </div>
+
+    <div class="card education-stat-card">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+
+                    {{ form.education_level.label(class="form-label") }}
+
+                    {{ form.education_level(class="form-control") }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.specialization.label(class="form-label") }}
+
+                    {{ form.specialization(class="form-control") }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.institution.label(class="form-label") }}
+
+                    {{ form.institution(class="form-control") }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.batch.label(class="form-label") }}
+
+                    {{ form.batch(class="form-control") }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.subjects.label(class="form-label") }}
+
+                    {{ form.subjects(
+                    class="form-control",
+                    rows=4
+                    ) }}
+
+                    <small class="text-muted">
+
+                        Separate subjects with commas.
+
+                    </small>
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.learning_goal.label(class="form-label") }}
+
+                    {{ form.learning_goal(
+                    class="form-control",
+                    rows=4
+                    ) }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    {{ form.weekly_goal_hours.label(class="form-label") }}
+
+                    {{ form.weekly_goal_hours(class="form-control") }}
+
+                </div>
+
+                {{ form.submit(
+                class="btn btn-primary btn-lg"
+                ) }}
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

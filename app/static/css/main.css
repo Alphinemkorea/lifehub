@@ -1,23 +1,485 @@
+/* ==========================
+   GLOBAL RESET & BASE STYLES
+========================== */
+
+/* ===========================
+   Global Theme Variables
+=========================== */
+
+
 body {
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: 'Inter', sans-serif;
+
+    min-height: 100vh;
+
+    padding-bottom: 100px;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+
+}
+
+* {
     margin: 0;
     padding: 0;
-    background: #0B1120;
-    color: white;
-    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
 }
 
 .container {
     width: 90%;
     max-width: 1200px;
     margin: auto;
-    padding-top: 60px;
+    padding: 40px 20px 100px;
 }
 
 h1 {
-    font-family: 'Poppins', sans-serif;
-    color: #38BDF8;
+    color: var(--primary);
 }
 
 p {
-    color: #CBD5E1;
+    color: var(--text-muted);
+}
+
+/* ==========================
+   BOTTOM NAVIGATION BAR
+========================== */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 75px;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    z-index: 1000;
+}
+
+.bottom-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.bottom-nav a:hover,
+.bottom-nav a.active {
+    color: var(--primary);
+}
+
+.bottom-nav i {
+    font-size: 22px;
+}
+
+
+
+/* ==========================
+   SCORE CIRCLE & METRICS
+========================== */
+
+.life-score {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.achievement-badge {
+    background: rgba(255, 255, 255, .18);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.score-number {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score-number span {
+    font-size: 24px;
+    opacity: .8;
+}
+
+.score-footer {
+    margin-top: 20px;
+    font-weight: 600;
+    opacity: .9;
+}
+
+.score-circle {
+    width: 170px;
+    height: 170px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) 0deg,
+
+            #38BDF8 300deg,
+
+            var(--surface) 300deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-inner {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background:var(--card);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-inner h1{
+
+    color:var(--text);
+
+}
+
+.score-inner p {
+    font-size: 12px;
+    color: #22C55E;
+}
+
+/* ==========================
+   BUTTONS & FORMS
+========================== */
+
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background:var(--primary);
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+   background:var(--primary-dark);
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    background:var(--surface);
+    border: none;
+    border-radius: 12px;
+    color:var(--text);
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border:1px solid var(--primary);
+}
+
+.form-control,
+.form-select{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+    padding:12px;
+
+    border-radius:10px;
+
+    width:100%;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    border-color:var(--primary);
+
+    box-shadow:none;
+
+    outline:none;
+
+}
+
+.form-label {
+    color:var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================
+   GOALS & TASKS
+========================== */
+
+.goals-card ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.goals-card li {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.summary-card h2 {
+    margin: 15px 0;
+}
+
+.tasks-card .task {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+/* ==========================
+   AUTH PAGES
+========================== */
+
+.auth-page {
+    .auth-page{
+
+    background:var(--background);
+
+}
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 420px;
+    background: var(--card);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, .35);
+}
+
+.auth-logo {
+    width: 90px;
+    display: block;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.auth-card h1 {
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.switch-link {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.switch-link a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.page-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* =====================================
+   DASHBOARD CARD ANIMATIONS
+===================================== */
+
+.summary-card,
+.life-score-card,
+.tool-card,
+.chart-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp .6s ease forwards;
+}
+
+.summary-card:nth-child(1) {
+    animation-delay: .1s;
+}
+
+.summary-card:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.summary-card:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.summary-card:nth-child(4) {
+    animation-delay: .4s;
+}
+
+.summary-card:nth-child(5) {
+    animation-delay: .5s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.summary-card:hover,
+.life-score-card:hover,
+.chart-card:hover,
+.tool-card:hover {
+    transform: translateY(-8px);
+    transition: .3s ease;
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+}
+
+
+
+/* ==================================================
+   TABLES & LIST UPDATES
+================================================== */
+
+.table-dark {
+    background: transparent !important;
+}
+
+.table-dark thead {
+    border-bottom: 2px solid rgba(255, 255, 255, .08) !important;
+}
+
+.table-dark tbody tr {
+    transition: .25s !important;
+}
+
+.table-dark tbody tr:hover {
+    background: rgba(255, 255, 255, .05) !important;
+}
+
+.list-group-item {
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+}
+
+.row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    margin: 0 !important;
+}
+
+[class*="col-"] {
+    flex: 1 1 300px !important;
+    min-width: 300px !important;
+}
+
+
+
+.progress {
+    height: 14px;
+    border-radius: 20px;
+}
+
+
+
+/* ==================================================
+   UTILITY & ICON CONSISTENCY CLASSES
+================================================== */
+
+.bi {
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.text-primary {
+    color: #38BDF8 !important;
+}
+
+.text-danger {
+    color: #EF4444 !important;
+}
+
+.text-info {
+    color: #60A5FA !important;
+}
+
+.me-2 {
+    margin-right: 0.5rem;
+}
+
+/* ==========================
+   BOTTOM NAVIGATION BAR ACTIVE STATES
+========================== */
+
+.bottom-nav a.active {
+    color: var(--primary);
+}
+
+.bottom-nav a.active i {
+    color: var(--primary)   ;
+}
+
+.bottom-nav a.active span {
+    color: var(--primary);
+    font-weight: 600;
 }

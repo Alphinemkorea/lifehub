@@ -1,0 +1,371 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Education | LifeHub{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/education.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="dashboard-header mb-4">
+        <h1><i class="bi bi-mortarboard-fill text-primary me-2"></i> Education Dashboard</h1>
+        <p>Track your learning journey and build consistent study habits.</p>
+    </div>
+
+    <!-- Education Profile -->
+    <div class="education-profile education-stat-card mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <i class="bi bi-person-vcard-fill text-info me-2"></i>
+                Education Profile
+            </h3>
+            <a href="{{ url_for('education.setup') }}" class="btn btn-outline-primary">
+                Edit Profile
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <strong>Institution</strong>
+                <p>{{ profile.institution }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <strong>Education Level</strong>
+                <p>{{ profile.education_level }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <strong>Specialization</strong>
+                <p>{{ profile.specialization }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <strong>Batch</strong>
+                <p>{{ profile.batch }}</p>
+            </div>
+            <div class="col-12 mb-3">
+                <strong>Subjects</strong>
+                <p>{{ profile.subjects }}</p>
+            </div>
+            <div class="col-12">
+                <strong>Learning Goal</strong>
+                <p>{{ profile.learning_goal }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Statistics -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-calendar-day text-info"></i>
+                <small>Total Hours</small>
+                <h2 id="total-hours">{{ stats.total_hours|round(1) }}</h2>
+                <span>Hours Studied</span>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-calendar-week text-primary"></i>
+                <small>Weekly Goal</small>
+                <h2>
+                    <span id="goal-hours">{{ stats.total_hours|round(0)|int }}</span>
+                    /
+                    {{ stats.goal_hours }}
+                </h2>
+                <span>Hours</span>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-book-half text-success"></i>
+                <small>Subjects</small>
+                <h2>{{ stats.total_subjects }}</h2>
+                <span>Active Subjects</span>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-fire text-danger"></i>
+                <small>Streak</small>
+                <h2>{{ stats.study_streak }}</h2>
+                <span>Days</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-journal-check text-warning"></i>
+                <small>Sessions</small>
+                <h2 id="study-sessions">{{ stats.total_sessions }}</h2>
+                <span>Total</span>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-clock-history text-info"></i>
+                <small>Average</small>
+                <h2>{{ stats.average_session }}</h2>
+                <span>Minutes</span>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-stopwatch text-success"></i>
+                <small>Longest</small>
+                <h2>{{ stats.longest_session }}</h2>
+                <span>Minutes</span>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="premium-stat-card">
+                <i class="bi bi-calendar3 text-primary"></i>
+                <small>This Month</small>
+                <h2>{{ stats.this_month_hours }}</h2>
+                <span>Hours</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- XP/Level System -->
+    <div class="education-stat-card text-center mb-4">
+        <i class="bi bi-lightning-charge-fill text-warning fs-1"></i>
+        <h4 class="mt-2">Learning Level</h4>
+        <h1>
+            Level
+            <span id="level">{{ stats.level }}</span>
+        </h1>
+        <p>
+            <span id="xp">{{ stats.xp }}</span>
+            Total XP
+        </p>
+        <div class="progress">
+            <div 
+                id="goal-progress-bar"
+                class="progress-bar bg-success" 
+                style="width: {{ stats.goal_progress }}%;">
+                <span id="goal-progress-text">
+                    {{ stats.goal_progress|round(0)|int }}%
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="education-chart-card mb-5" style="height: 400px;">
+                <h3 class="mb-4">
+                    <i class="bi bi-graph-up-arrow text-success me-2"></i>
+                    Weekly Study Progress
+                </h3>
+                <canvas id="studyChart"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="education-chart-card mb-5" style="height: 400px;">
+                <h3 class="mb-4">
+                    <i class="bi bi-pie-chart-fill text-warning me-2"></i>
+                    Study Distribution
+                </h3>
+                <canvas id="subjectChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subject Analytics -->
+    <div class="education-stat-card mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+                Subject Analytics
+            </h3>
+        </div>
+        {% if stats.subject_totals %}
+        {% for subject, minutes in stats.subject_totals.items() %}
+        <div class="mb-4">
+            <div class="d-flex justify-content-between">
+                <strong>{{ subject }}</strong>
+                <span>{{ (minutes / 60)|round(1) }} hrs</span>
+            </div>
+            <div class="progress mt-2">
+                <div class="progress-bar bg-primary"
+                    style="width: {{ (minutes / (stats.subject_totals.values()|max or 1) * 100)|round }}%;">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-muted">No study data available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Badge Collection -->
+    <div class="education-stat-card mb-5">
+        <h3 class="mb-4"><i class="bi bi-award-fill text-warning me-2"></i> Badge Collection</h3>
+        <div class="row">
+            {% for badge in stats.badges %}
+            <div class="col-md-3 mb-3">
+                <div class="badge-card">
+                    <h2>{{ badge }}</h2>
+                    <p class="text-muted">Unlocked</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Quick Actions Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-3">
+            <div class="education-stat-card text-center">
+                <i class="bi bi-fire text-danger fs-1"></i>
+                <h4 class="mt-3">Study Streak</h4>
+                <h1>{{ stats.study_streak }}</h1>
+                <p>Days</p>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <a href="{{ url_for('education.pomodoro') }}"
+               class="education-stat-card text-center text-decoration-none text-white d-block">
+                <i class="bi bi-stopwatch text-danger fs-1"></i>
+                <h4 class="mt-3">Pomodoro Timer</h4>
+                <p class="mt-2">Start a focus session</p>
+            </a>
+        </div>
+        <div class="col-lg-3">
+            <a href="{{ url_for('education.subjects') }}"
+                class="education-stat-card text-center text-decoration-none text-white d-block">
+                <i class="bi bi-book-half text-primary fs-1"></i>
+                <h4 class="mt-3">My Subjects</h4>
+                <p class="mt-2">Manage your study subjects</p>
+            </a>
+        </div>
+        <div class="col-lg-3">
+            <div class="education-stat-card text-center">
+                <i class="bi bi-book text-info fs-1"></i>
+                <h4 class="mt-3">Motivation</h4>
+                <p class="mt-2 italic">"{{ quote }}"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Study Session -->
+    <div class="study-session-card">
+        <div class="study-session-header">
+            <div>
+                <h2>
+                    <i class="bi bi-journal-plus"></i>
+                    Log Study Session
+                </h2>
+                <p>Keep track of everything you learn.</p>
+            </div>
+            <div class="study-icon">
+                <i class="bi bi-book-half"></i>
+            </div>
+        </div>
+        <form method="POST" action="{{ url_for('education.add_session') }}">
+            {{ study_form.hidden_tag() }}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    {{ study_form.subject.label(class="form-label") }}
+                    {{ study_form.subject(class="form-select") }}
+                </div>
+                <div class="col-md-6">
+                    {{ study_form.topic.label(class="form-label") }}
+                    {{ study_form.topic(class="form-control") }}
+                </div>
+                <div class="col-md-6">
+                    {{ study_form.duration.label(class="form-label") }}
+                    {{ study_form.duration(class="form-control") }}
+                </div>
+                <div class="col-md-6">
+                    {{ study_form.notes.label(class="form-label") }}
+                    {{ study_form.notes(class="form-control", rows="1") }}
+                </div>
+                <div class="col-12">
+                    {{ study_form.submit(class="btn btn-primary w-100") }}
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Recent Study Sessions -->
+    <div class="education-stat-card mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>
+                <i class="bi bi-clock-history text-info me-2"></i>
+                Recent Study Sessions
+            </h3>
+        </div>
+        {% if recent_sessions %}
+            {% for session in recent_sessions %}
+            <div class="study-history-card">
+                <div>
+                    <h5>{{ session.subject.name }}</h5>
+                    <p><strong>{{ session.topic }}</strong></p>
+                    <small>{{ session.duration }} minutes</small>
+                </div>
+                <div class="study-history-actions">
+                    <a href="{{ url_for('education.edit_session', id=session.id) }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-pencil-fill"></i>
+                    </a>
+                    <form method="POST"
+                          action="{{ url_for('education.delete_session', id=session.id) }}"
+                          onsubmit="return confirm('Delete this study session?');">
+                        <button class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash-fill"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">No study sessions yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const studyCtx = document.getElementById("studyChart");
+        if (studyCtx) {
+            new Chart(studyCtx, {
+                type: "line",
+                data: {
+                    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                    datasets: [{
+                        label: "Study Hours",
+                        data: {{ stats.weekly_hours | tojson }},
+                        borderColor: "#4f8cff",
+                        backgroundColor: "rgba(79,140,255,0.15)",
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        const subjectCtx = document.getElementById("subjectChart");
+        if (subjectCtx) {
+            new Chart(subjectCtx, {
+                type: "doughnut",
+                data: {
+                    labels: {{ stats.subject_totals.keys() | list | tojson }},
+                    datasets: [{
+                        data: {{ stats.subject_totals.values() | list | tojson }},
+                        backgroundColor: ["#4f8cff", "#00c49f", "#ffbb28", "#ff6384", "#9966ff", "#36a2eb", "#ff9f40"]
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+            });
+        }
+    });
+</script>
+{% endblock %}

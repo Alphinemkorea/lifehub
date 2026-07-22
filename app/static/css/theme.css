@@ -1,0 +1,45 @@
+/* ==========================================
+   LIFEHUB GLOBAL THEME
+========================================== */
+
+:root{
+
+    /* Brand */
+    --primary:#4f7dff;
+    --primary-dark:#315ee8;
+
+    /* Light Theme */
+    --background:#f5f7fb;
+    --surface:#ffffff;
+    --card:#ffffff;
+
+    --text:#1f2937;
+    --text-muted:#6b7280;
+
+    --border:#e5e7eb;
+
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+[data-theme="dark"]{
+
+    --background:#0f172a;
+
+    --surface:#1e293b;
+
+    --card:#273449;
+
+    --text:#f8fafc;
+
+    --text-muted:#94a3b8;
+
+    --border:#334155;
+
+    --shadow:0 12px 30px rgba(0,0,0,.35);
+
+}

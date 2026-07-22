@@ -1,0 +1,39 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Edit Journal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Edit Journal Entry</h2>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.mood.label(class="form-label") }}
+            {{ form.mood(class="form-select") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-control", rows="8") }}
+        </div>
+
+        {{ form.submit(class="btn btn-success") }}
+
+        <a href="{{ url_for('social.index') }}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+{% endblock %}

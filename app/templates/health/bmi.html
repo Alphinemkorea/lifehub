@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+BMI Calculator | LifeHub
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>📏 BMI Calculator</h1>
+
+    <p>Calculate your Body Mass Index.</p>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.height.label }}<br>
+            {{ form.height(class="form-input", placeholder="Height (cm)") }}
+        </p>
+
+        <p>
+            {{ form.weight.label }}<br>
+            {{ form.weight(class="form-input", placeholder="Weight (kg)") }}
+        </p>
+
+        <p>
+            {{ form.submit(class="primary-btn") }}
+        </p>
+
+    </form>
+
+    {% if latest %}
+
+    <hr>
+
+    <div class="summary-card">
+
+        <h3>Latest BMI</h3>
+
+        <h2>{{ latest.bmi }}</h2>
+
+        <p>Height: {{ latest.height }} cm</p>
+
+        <p>Weight: {{ latest.weight }} kg</p>
+
+        <p>Calculated on {{ latest.recorded_at.strftime("%d %b %Y") }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

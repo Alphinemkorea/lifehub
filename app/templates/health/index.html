@@ -1,0 +1,478 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Health | LifeHub
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/health.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+  <h1>❤️ Health Dashboard</h1>
+
+  <div class="life-score">
+    <div class="score-header">
+      <h2>LifeHub Health Score</h2>
+      <span class="achievement-badge">
+        {{ achievement }}
+      </span>
+    </div>
+    <div class="score-number">
+      {{ score }}
+      <span>/100</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: {{ score }}%;">
+      </div>
+    </div>
+    <p>
+      {% if score >= 90 %}
+      Excellent! Keep it up.
+      {% elif score >= 75 %}
+      You're doing great.
+      {% elif score >= 60 %}
+      Good progress—there's room to improve.
+      {% else %}
+      Let's focus on building healthier habits.
+      {% endif %}
+    </p>
+    <div class="score-footer">
+      🔥 {{ streak }} Day{% if streak != 1 %}s{% endif %} Streak
+    </div>
+  </div>
+
+  <p>
+    Welcome back, {{ current_user.full_name }}.
+  </p>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h3>👤 Member Since</h3>
+      <h2>
+        {% if current_user.created_at %}
+        {{ current_user.created_at.strftime("%d %b %Y") }}
+        {% else %}
+        Recently
+        {% endif %}
+      </h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>📅 Today's Logs</h3>
+      <h2>{{ today_logs_count }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>🏆 Achievements</h3>
+      <h2>{{ badges|length }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>🎯 Goal</h3>
+      <h2>{{ goal_weight }} kg</h2>
+    </div>
+  </div>
+
+  <div class="life-score-card">
+    <h3>🎯 Goal Progress</h3>
+
+    {% if latest_weight %}
+
+    <h2>{{ "%.0f"|format(progress) }}%</h2>
+
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: {{ progress }}%;">
+      </div>
+    </div>
+
+    <p>
+      {% if remaining is not none %}
+      {{ "%.1f"|format(remaining) }} kg remaining
+      {% else %}
+      -- kg remaining
+      {% endif %}
+    </p>
+
+    {% else %}
+
+    <h2>--</h2>
+
+    {% endif %}
+
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h3>
+        <i class="fa-solid fa-weight-scale"></i>
+        Weight
+      </h3>
+      <h2>
+        {% if latest_weight and latest_weight.weight is not none %}
+        {{ "%.1f"|format(latest_weight.weight) }} kg
+        {% else %}
+        --
+        {% endif %}
+      </h2>
+      <p>
+        Last updated:
+        {% if latest_weight %}
+        {{ latest_weight.recorded_at.strftime("%d %b %Y") }}
+        {% else %}
+        No records
+        {% endif %}
+      </p>
+    </div>
+
+    <div class="summary-card">
+      <h3>
+        <i class="fa-solid fa-calculator"></i>
+        BMI
+      </h3>
+      <h2>
+        {% if latest_bmi %}
+        {{ latest_bmi.bmi }}
+        {% else %}
+        --
+        {% endif %}
+      </h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>
+        <i class="fa-solid fa-droplet"></i>
+        Water
+      </h3>
+      <h2>
+        {{ water_today }} ml
+      </h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>
+        <i class="fa-solid fa-utensils"></i>
+        Calories
+      </h3>
+      <h2>
+        {{ calories_today }}
+      </h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>
+        <i class="fa-solid fa-fire"></i>
+        Health Streak
+      </h3>
+      <h2>{{ streak }} Day{% if streak != 1 %}s{% endif %}</h2>
+      <p>
+        Consecutive days with a weight check-in
+      </p>
+    </div>
+  </div>
+
+  <section class="health-section">
+    <h2>
+      <i class="fa-solid fa-chart-line"></i>
+      Weight Progress
+    </h2>
+    {% if latest_weight and remaining is not none %}
+
+    <div class="health-tip">
+      {% if remaining > 0 %}
+      <p>💪 You're only <strong>{{ "%.1f"|format(remaining) }} kg</strong> away from your goal of <strong>{{ goal_weight
+          }} kg</strong>.</p>
+      {% elif remaining == 0 %}
+      <p>🎉 Congratulations! You've reached your goal weight!</p>
+      {% else %}
+      <p>🏆 Amazing! You're <strong>{{ "%.1f"|format(-remaining) }} kg</strong> beyond your goal.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="chart-card">
+      {% if weights %}
+
+      <canvas id="weightChart"></canvas>
+
+      {% else %}
+
+      <p>
+        Add your first weight to see progress.
+      </p>
+      {% endif %}
+
+    </div>
+  </section>
+
+  <section class="health-section">
+
+    <h2>🎯 Update Goal Weight</h2>
+
+    <div class="summary-card">
+
+      <form method="POST">
+
+        {{ goal_form.hidden_tag() }}
+
+        <div class="form-group">
+
+          {{ goal_form.goal_weight.label }}
+
+          {{ goal_form.goal_weight(
+          class="form-input",
+          placeholder="Enter your goal weight"
+          ) }}
+
+        </div>
+
+        {{ goal_form.submit(class="primary-btn") }}
+
+      </form>
+
+    </div>
+  </section>
+
+  <section class="health-section">
+    <h2>Add Weight</h2>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+
+      {{ form.weight(
+      class="form-input",
+      placeholder="Weight in kg"
+      ) }}
+
+      {{ form.submit(
+      class="primary-btn"
+      ) }}
+
+    </form>
+  </section>
+
+  <section class="health-section">
+    <div class="section-header">
+      <h2>📊 Weekly Analytics</h2>
+    </div>
+
+    <div class="summary-grid">
+
+      <div class="summary-card">
+        <h3>🏋 Weekly Workouts</h3>
+        <h2>{{ weekly_workouts }} min</h2>
+        <p>Total workout time in the last 7 days</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>💧 Weekly Water</h3>
+        <h2>{{ weekly_water }} ml</h2>
+        <p>Total water consumed this week</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>🔥 Weekly Calories</h3>
+        <h2>{{ weekly_calories }} kcal</h2>
+        <p>Total calories eaten this week</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>⚖ Weight Entries</h3>
+        <h2>{{ weekly_weights|length }}</h2>
+        <p>Weight logs recorded this week</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="health-section">
+    <h2>🧠 Health Insights</h2>
+
+    {% if insights %}
+    <div class="summary-grid">
+      {% for insight in insights %}
+      <div class="summary-card">
+        <p style="font-size:16px; line-height:1.6;">
+          {{ insight }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="summary-card">
+      <h3>🎉 Excellent!</h3>
+      <p>
+        You're doing a great job. No health recommendations today.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="health-section">
+    <h2>🏆 Achievements</h2>
+
+    {% if badges %}
+    <div class="tools-grid">
+      {% for badge in badges %}
+      <div class="tool-card">
+        <i class="fa-solid fa-award"></i>
+        <h3>{{ badge }}</h3>
+        <p>Achievement Unlocked</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="summary-card">
+      <h3>No Achievements Yet</h3>
+      <p>
+        Keep tracking your health to unlock badges.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="health-section">
+    <h2>🕒 Recent Activity</h2>
+    {% if recent_activity %}
+    <div class="summary-grid">
+      {% for activity in recent_activity %}
+      <div class="summary-card">
+        <h3>
+          {{ activity.icon }}
+          {{ activity.title }}
+        </h3>
+        <p>
+          {% if activity.time %}
+          {{ activity.time.strftime("%d %b %Y %I:%M %p") }}
+          {% else %}
+          --
+          {% endif %}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="summary-card">
+      <h3>No Activity Yet</h3>
+      <p>
+        Start logging your health data to see your recent activity.
+      </p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="health-section">
+    <h2>Health Tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="{{ url_for('.bmi') }}">
+        <i class="fa-solid fa-calculator"></i>
+        <h3>BMI Calculator</h3>
+        <p>Calculate BMI</p>
+        <span>Open →</span>
+      </a>
+      <a class="tool-card" href="{{ url_for('.water') }}">
+        <i class="fa-solid fa-droplet"></i>
+        <h3>Water Tracker</h3>
+        <p>Track hydration</p>
+        <span>Open →</span>
+      </a>
+      <a class="tool-card" href="{{ url_for('.workout') }}">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h3>Workout</h3>
+        <p>Track exercise</p>
+        <span>Open →</span>
+      </a>
+      <a class="tool-card" href="{{ url_for('.nutrition') }}">
+        <i class="fa-solid fa-utensils"></i>
+        <h3>Nutrition</h3>
+        <p>Track meals</p>
+        <span>Open →</span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% if weights %}
+<script>
+  const labels = {{ chart_labels | tojson | safe }};
+  const data = {{ chart_data | tojson | safe }};
+  const ctx = document.getElementById("weightChart").getContext("2d");
+
+  // Creates a beautiful fade-to-transparent background fill
+  const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+  gradient.addColorStop(0, "rgba(59,130,246,0.45)");
+  gradient.addColorStop(1, "rgba(59,130,246,0)");
+
+  new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Weight (kg)",
+        data: data,
+        borderColor: "#3b82f6",
+        backgroundColor: gradient,
+        fill: true,
+        borderWidth: 4,
+        tension: .4,
+        pointRadius: 5,
+        pointHoverRadius: 8,
+        pointBackgroundColor: "#3b82f6",
+        pointBorderColor: "#fff",
+        pointBorderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        intersect: false,
+        mode: "index"
+      },
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          grid: {
+            color: "rgba(255, 255, 255, 0.05)"
+          }
+        },
+        x: {
+          grid: {
+            display: false
+          }
+        }
+      }
+    }
+  });
+</script>
+{% endif %}
+
+<script>
+  document.querySelectorAll(".summary-card h2").forEach(function (counter) {
+    const text = counter.innerText;
+    const number = parseFloat(text);
+    if (isNaN(number)) return;
+    const suffix = text.replace(number, "");
+    let current = 0;
+    const increment = number / 40;
+    const timer = setInterval(function () {
+      current += increment;
+      if (current >= number) {
+        counter.innerHTML = number.toFixed(1).replace(".0", "") + suffix;
+        clearInterval(timer);
+      }
+      else {
+        counter.innerHTML = current.toFixed(1).replace(".0", "") + suffix;
+      }
+    }, 20);
+  });
+</script>
+
+{% endblock %}

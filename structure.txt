@@ -1,0 +1,161 @@
+.
+├── app
+│   ├── auth
+│   │   ├── forms.py
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   ├── routes.py
+│   │   └── templates
+│   ├── education
+│   │   ├── forms.py
+│   │   ├── __init__.py
+│   │   └── __pycache__
+│   ├── extensions.py
+│   ├── finance
+│   │   ├── forms.py
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   └── routes.py
+│   ├── health
+│   │   ├── bmi_forms.py
+│   │   ├── forms.py
+│   │   ├── __init__.py
+│   │   └── __pycache__
+│   ├── __init__.py
+│   ├── models
+│   │   ├── bmi.py
+│   │   ├── education_profile.py
+│   │   ├── gratitude.py
+│   │   ├── habits.py
+│   │   ├── __init__.py
+│   │   ├── journal.py
+│   │   ├── memory.py
+│   │   ├── mood.py
+│   │   ├── nutrition.py
+│   │   ├── pomodoro.py
+│   │   ├── __pycache__
+│   │   ├── savings_goal.py
+│   │   ├── savings.py
+│   │   ├── social.py
+│   │   ├── study.py
+│   │   ├── subject.py
+│   │   ├── task.py
+│   │   ├── transaction.py
+│   │   ├── user.py
+│   │   ├── water.py
+│   │   ├── weight.py
+│   │   └── workout.py
+│   ├── __pycache__
+│   │   ├── extensions.cpython-312.pyc
+│   │   └── __init__.cpython-312.pyc
+│   ├── routes
+│   │   ├── auth.py
+│   │   ├── dashboard.py
+│   │   ├── education.py
+│   │   ├── health.py
+│   │   ├── __init__.py
+│   │   ├── profile.py
+│   │   ├── __pycache__
+│   │   ├── savings.py
+│   │   └── social.py
+│   ├── services
+│   │   ├── education_service.py
+│   │   ├── health_service.py
+│   │   ├── notification_service.py
+│   │   ├── __pycache__
+│   │   ├── savings_service.py
+│   │   ├── social_service.py
+│   │   └── statistics_service.py
+│   ├── social
+│   │   ├── forms.py
+│   │   ├── __init__.py
+│   │   ├── memory_forms.py
+│   │   └── __pycache__
+│   ├── static
+│   │   ├── css
+│   │   ├── fonts
+│   │   ├── images
+│   │   ├── js
+│   │   └── uploads
+│   ├── templates
+│   │   ├── auth
+│   │   ├── dashboard
+│   │   ├── education
+│   │   ├── errors
+│   │   ├── finance
+│   │   ├── health
+│   │   ├── layouts
+│   │   ├── profile
+│   │   ├── savings
+│   │   └── social
+│   └── utils
+│       ├── constants.py
+│       ├── decorators.py
+│       ├── helpers.py
+│       └── validators.py
+├── config.py
+├── docs
+├── instance
+│   └── lifehub.db
+├── migrations
+│   ├── alembic.ini
+│   ├── env.py
+│   ├── __pycache__
+│   │   └── env.cpython-312.pyc
+│   ├── README
+│   ├── script.py.mako
+│   └── versions
+│       ├── 01b01995aa75_create_workout_logs_table.py
+│       ├── 086e1454e9ee_add_xp_and_level_columns_to_users.py
+│       ├── 1296bfc7d1b2_add_subject_id_to_study_sessions.py
+│       ├── 175e9dbec2ae_add_education_profile.py
+│       ├── 415b3a603d2c_rename_water_amount_to_glasses.py
+│       ├── 79dbc18341d9_add_transactions_and_savings_goals_.py
+│       ├── 7be4f04f8adf_create_nutrition_logs_table.py
+│       ├── 944c0a5a6c10_add_weekly_goal_hours_to_education_.py
+│       ├── 9c9e8fa15f8d_create_memories_table.py
+│       ├── a92d13044654_create_study_sessions_table.py
+│       ├── bce36f8ca133_update_user_model.py
+│       ├── ce345b4ad1c3_create_journal_entries_table.py
+│       ├── d48ccf73b537_create_weight_logs_table.py
+│       ├── d6eaabb015fd_add_mood_to_journal_entries.py
+│       ├── d7103955f8ce_add_goal_weight_to_user.py
+│       ├── dc4d3a9fb43f_create_gratitude_entries_table.py
+│       ├── e4e9bdc57a4a_create_pomodoro_logs_table.py
+│       ├── f01ded3135e7_create_users_table.py
+│       ├── f4b07476b037_add_bmi_records_table.py
+│       └── __pycache__
+├── __pycache__
+│   └── config.cpython-312.pyc
+├── README.md
+├── requirements.txt
+├── run.py
+├── structure.txt
+├── tests
+└── venv
+    ├── bin
+    │   ├── activate
+    │   ├── activate.csh
+    │   ├── activate.fish
+    │   ├── Activate.ps1
+    │   ├── alembic
+    │   ├── dotenv
+    │   ├── email_validator
+    │   ├── flask
+    │   ├── idna
+    │   ├── mako-render
+    │   ├── pip
+    │   ├── pip3
+    │   ├── pip3.12
+    │   ├── python -> python3
+    │   ├── python3 -> /usr/bin/python3
+    │   └── python3.12 -> python3
+    ├── include
+    │   ├── python3.12
+    │   └── site
+    ├── lib
+    │   └── python3.12
+    ├── lib64 -> lib
+    └── pyvenv.cfg
+
+54 directories, 105 files

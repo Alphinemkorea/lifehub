@@ -1,0 +1,378 @@
+{% extends "layouts/base.html" %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/social.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ==========================
+   SOCIAL JOURNAL TEMPLATE
+========================== -->
+
+<div class="social-wrapper">
+
+<div class="floating-light light1"></div>
+<div class="floating-light light2"></div>
+<div class="floating-light light3"></div>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="social-header">
+        <div>
+            <h1 class="page-title">Social Journal 🌿</h1>
+            <p class="page-subtitle">Capture your thoughts, memories and reflections.</p>
+        </div>
+
+        <button class="btn-lifehub">
+            <i class="bi bi-plus-circle"></i>
+            New Entry
+        </button>
+    </div>
+
+    <!-- Statistics -->
+    <div class="social-stats">
+
+        <div class="stat-card stat-blue">
+            <div class="stat-icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+
+            <div>
+                <h6>Journal Entries</h6>
+                <h2>{{ journals|length }}</h2>
+                <small>Your thoughts</small>
+            </div>
+        </div>
+
+        <div class="stat-card stat-green">
+            <div class="stat-icon">
+                <i class="bi bi-heart-fill"></i>
+            </div>
+
+            <div>
+                <h6>Gratitude</h6>
+                <h2>{{ gratitude_entries|length }}</h2>
+                <small>Moments of appreciation</small>
+            </div>
+        </div>
+
+        <div class="stat-card stat-orange">
+            <div class="stat-icon">
+                <i class="bi bi-image-fill"></i>
+            </div>
+
+            <div>
+                <h6>Memories</h6>
+                <h2>{{ memories|length }}</h2>
+                <small>Captured moments</small>
+            </div>
+        </div>
+
+        <div class="stat-card stat-purple">
+            <div class="stat-icon">
+                <i class="bi bi-emoji-smile-fill"></i>
+            </div>
+
+            <div>
+                <h6>Latest Mood</h6>
+
+                <h2>
+                    {% if journals %}
+                        {{ journals[0].mood }}
+                    {% else %}
+                        No Mood
+                    {% endif %}
+                </h2>
+
+                <small>Today</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Daily Journal Section -->
+    <div class="section-card">
+        <div class="section-header">
+            <h4><i class="bi bi-journal-richtext"></i> Daily Journal</h4>
+            <p>Record your thoughts and track your emotional well-being.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('social.add_journal') }}">
+
+            {{ journal_form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ journal_form.title(class="form-control", placeholder="Journal title") }}
+            </div>
+
+            {{ journal_form.mood(id="selectedMood", style="display:none;") }}
+
+            <div class="mb-4">
+                <label class="form-label">
+                    How are you feeling today?
+                </label>
+
+                <div class="mood-buttons">
+                    <button type="button" class="mood-chip amazing" data-value="😁 Amazing">
+                        <i class="bi bi-stars"></i> Amazing
+                    </button>
+                    <button type="button" class="mood-chip happy" data-value="😊 Happy">
+                        <i class="bi bi-emoji-smile-fill"></i> Happy
+                    </button>
+                    <button type="button" class="mood-chip calm" data-value="😌 Calm">
+                        <i class="bi bi-cloud-sun"></i> Calm
+                    </button>
+                    <button type="button" class="mood-chip motivated" data-value="💪 Motivated">
+                        <i class="bi bi-lightning-fill"></i> Motivated
+                    </button>
+                    <button type="button" class="mood-chip excited" data-value="🤩 Excited">
+                        <i class="bi bi-fire"></i> Excited
+                    </button>
+                    <button type="button" class="mood-chip neutral" data-value="😐 Neutral">
+                        <i class="bi bi-dash-circle"></i> Neutral
+                    </button>
+                    <button type="button" class="mood-chip tired" data-value="😴 Tired">
+                        <i class="bi bi-moon-stars-fill"></i> Tired
+                    </button>
+                    <button type="button" class="mood-chip stressed" data-value="😣 Stressed">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Stressed
+                    </button>
+                    <button type="button" class="mood-chip sad" data-value="😔 Sad">
+                        <i class="bi bi-cloud-rain-fill"></i> Sad
+                    </button>
+                    <button type="button" class="mood-chip angry" data-value="😡 Angry">
+                        <i class="bi bi-lightning-charge-fill"></i> Angry
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                {{ journal_form.content(
+                    class="form-control journal-textarea",
+                    rows="8",
+                    id="journalContent",
+                    placeholder="Write everything that's on your mind..."
+                ) }}
+
+                <div class="text-end mt-2">
+                    <small id="charCounter">0 / 1000</small>
+                </div>
+            </div>
+
+            {{ journal_form.submit(class="btn-lifehub btn-primary") }}
+
+        </form>
+    </div>
+
+    <!-- Daily Gratitude Section -->
+    <div class="section-card mt-5">
+        <div class="section-header">
+            <h4><i class="bi bi-heart"></i> Daily Gratitude</h4>
+            <p>Acknowledge the little things that bring positivity to your life.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('social.add_gratitude') }}">
+            {{ gratitude_form.hidden_tag() }}
+
+            <div class="mb-4">
+                {{ gratitude_form.text(
+                    class="form-control gratitude-textarea",
+                    id="gratitudeText",
+                    placeholder="What made you smile today?"
+                ) }}
+
+                <div class="text-end mt-2">
+                    <small id="gratitudeCounter">0 / 300</small>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <small class="gratitude-tip">🌱 Every small blessing matters.</small>
+                {{ gratitude_form.submit(class="btn-lifehub btn-success") }}
+            </div>
+        </form>
+
+        <hr class="my-4">
+
+        <h5 class="mb-4">Recent Gratitude</h5>
+
+        {% if gratitude_entries %}
+        <div class="gratitude-grid">
+            {% for item in gratitude_entries %}
+            <div class="gratitude-item">
+                <i class="bi bi-heart-fill"></i>
+                <p>{{ item.text }}</p>
+                <small>{{ item.created_at.strftime("%d %b %Y") }}</small>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-heart"></i>
+            <h5>No gratitude entries yet</h5>
+            <p>Start recording the good moments in your life.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Memories Section -->
+    <div class="section-card mt-5">
+        <div class="section-header">
+            <h4><i class="bi bi-images"></i> Create a Memory</h4>
+            <p>Save photos and special moments.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" action="{{ url_for('social.add_memory') }}">
+            {{ memory_form.hidden_tag() }}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ memory_form.title(class="form-control", placeholder="Memory title") }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ memory_form.location(class="form-control", placeholder="Location") }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ memory_form.memory_date(class="form-control") }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ memory_form.image(class="form-control") }}
+                </div>
+                <div class="col-12 mb-4">
+                    {{ memory_form.description(class="form-control", rows="5", placeholder="Describe this memory...") }}
+                </div>
+            </div>
+
+            {{ memory_form.submit(class="btn-lifehub btn-primary") }}
+        </form>
+    </div>
+
+    <div class="section-title">
+        <h4>Recent Memories</h4>
+        <p class="timeline-subtitle">Captured highlights from your journey</p>
+    </div>
+
+    <div class="memory-grid">
+        {% if memories %}
+            {% for memory in memories %}
+            <div class="memory-card">
+                {% if memory.image %}
+                <img class="memory-image" src="{{ url_for('static', filename='uploads/memories/' ~ memory.image) }}">
+                {% else %}
+                <div class="memory-placeholder">
+                    <i class="bi bi-image"></i>
+                </div>
+                {% endif %}
+
+                <div class="memory-content">
+                    <h5>{{ memory.title }}</h5>
+                    <p>{{ memory.description[:90] }}</p>
+
+                    <div class="memory-meta">
+                        <span><i class="bi bi-geo-alt-fill"></i> {{ memory.location }}</span>
+                        <span><i class="bi bi-calendar-event"></i> {{ memory.memory_date.strftime("%d %b %Y") }}</span>
+                    </div>
+
+                    <div class="memory-actions">
+                        <a href="{{ url_for('social.edit_memory', id=memory.id) }}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-pencil-fill"></i>
+                        </a>
+                        <form method="POST" action="{{ url_for('social.delete_memory', id=memory.id) }}" class="d-inline">
+                            <button class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state col-12">
+            <i class="bi bi-image"></i>
+            <h4>No Memories Yet</h4>
+            <p>Start building your LifeHub story.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Life Timeline Section -->
+    <div class="section-title">
+        <h4>Life Timeline</h4>
+        <p class="timeline-subtitle">Your personal history mapped out sequentially</p>
+    </div>
+
+    <div class="timeline">
+        {% if timeline %}
+            {% for item in timeline %}
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-icon">
+                    {% if item.type == "journal" %}
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    {% elif item.type == "memory" %}
+                        <i class="bi bi-camera-fill"></i>
+                    {% elif item.type == "gratitude" %}
+                        <i class="bi bi-heart-fill"></i>
+                    {% endif %}
+                </div>
+
+                <div class="timeline-content timeline-card">
+                    <div class="timeline-date">
+                        {{ item.date.strftime("%d %b %Y") }}
+                    </div>
+
+                    <h5>
+                        {% if item.type == "journal" %}
+                            {{ item.object.title }}
+                        {% elif item.type == "memory" %}
+                            {{ item.object.title }}
+                        {% else %}
+                            Daily Gratitude
+                        {% endif %}
+                    </h5>
+
+                    <p>
+                        {% if item.type == "journal" %}
+                            {{ item.object.content[:170] }}
+                        {% elif item.type == "memory" %}
+                            {{ item.object.description[:170] }}
+                        {% else %}
+                            {{ item.object.text }}
+                        {% endif %}
+                    </p>
+
+                    <span class="timeline-type">
+                        {% if item.type == "journal" %}
+                            Journal
+                        {% elif item.type == "memory" %}
+                            Memory
+                        {% else %}
+                            Gratitude
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-clock-history"></i>
+            <h4>Your timeline is empty</h4>
+            <p>Every journal, memory and gratitude entry will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/social.js') }}"></script>        
+
+{% endblock %}
